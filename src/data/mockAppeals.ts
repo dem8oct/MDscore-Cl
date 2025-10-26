@@ -1,0 +1,55 @@
+import type { Appeal } from '../types';
+
+const now = new Date();
+
+export const mockAppeals: Appeal[] = [
+  {
+    appealId: 'APP-0001',
+    schoolId: 'SCH-0006',
+    evaluationId: 'REQ-0006',
+    reason: 'score_dispute',
+    reasonText: 'We believe the score for compliance indicators does not reflect our submitted evidence.',
+    status: 'submitted',
+    submittedAt: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    slaDue: new Date(now.getTime() + 5 * 24 * 60 * 60 * 1000).toISOString(),
+    indicators: ['COM-POL-001', 'COM-ADM-001', 'COM-HLS-001'],
+  },
+  {
+    appealId: 'APP-0002',
+    schoolId: 'SCH-0007',
+    evaluationId: 'REQ-0007',
+    reason: 'additional_evidence',
+    reasonText: 'Additional documentation has become available after submission deadline.',
+    status: 'under_review',
+    submittedAt: new Date(now.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    slaDue: new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString(),
+    indicators: ['EXC-TCH-002', 'EXC-PD-001'],
+    committeeNote: 'Reviewing additional documentation provided.',
+  },
+  {
+    appealId: 'APP-0003',
+    schoolId: 'SCH-0008',
+    evaluationId: 'REQ-0008',
+    reason: 'procedural_error',
+    reasonText: 'The review process did not follow proper evaluation procedures.',
+    status: 'resolved',
+    submittedAt: new Date(now.getTime() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    slaDue: new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    indicators: ['SAT-PAR-001'],
+    committeeNote: 'Appeal accepted. Re-evaluation scheduled.',
+    outcome: 'accepted',
+  },
+  {
+    appealId: 'APP-0004',
+    schoolId: 'SCH-0009',
+    evaluationId: 'REQ-0009',
+    reason: 'score_dispute',
+    reasonText: 'Parent satisfaction survey results were incorrectly calculated.',
+    status: 'rejected',
+    submittedAt: new Date(now.getTime() - 12 * 24 * 60 * 60 * 1000).toISOString(),
+    slaDue: new Date(now.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    indicators: ['SAT-PAR-001', 'SAT-PAR-002'],
+    committeeNote: 'Survey results verified. Original scores maintained.',
+    outcome: 'rejected',
+  },
+];
